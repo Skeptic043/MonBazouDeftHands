@@ -2,6 +2,8 @@
 
 Adds smooth 3-axis mouse rotation and scroll-wheel push/pull for held items.
 
+![Rotating a held item in Mon Bazou with Deft Hands](docs/deft-hands.gif)
+
 ## Install
 
 ### Manual installation
