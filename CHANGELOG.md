@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.4
+
+### New
+- Added a drop landing preview outline straight down from the held item while holding `Rotate Key` (configurable with `Show Drop Preview`, `Preview Color`, and `Preview Opacity`)
+- Added `Scroll Step (Meters)` under `Controls` to adjust how far held items move per scroll-wheel notch
+
 ## 1.0.1
 
 - Fixed the release ZIP so mod managers and other extractors create its folders correctly

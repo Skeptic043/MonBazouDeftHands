@@ -8,7 +8,7 @@ namespace DeftHands
     {
         public const string PluginGuid = "com.skeptic043.monbazou.defthands";
         public const string PluginName = "Deft Hands";
-        public const string PluginVersion = "1.0.1";
+        public const string PluginVersion = "1.0.4";
 
         private Harmony harmony;
         private RotateController controller;
@@ -17,6 +17,7 @@ namespace DeftHands
         {
             RotateConfig.Bind(Config);
             controller = new RotateController();
+            controller.SetLogger(Logger);
             harmony = new Harmony(PluginGuid);
             GameHooks.Apply(harmony, controller, Logger);
             Logger.LogInfo(PluginName + " " + PluginVersion + " loaded.");
@@ -32,6 +33,7 @@ namespace DeftHands
 
         private void OnDestroy()
         {
+            DropPreview.Dispose();
             if (harmony != null)
             {
                 harmony.UnpatchSelf();

@@ -11,7 +11,7 @@ New-Item -ItemType Directory -Force $outputDirectory, $buildDirectory | Out-Null
 $output = Join-Path $outputDirectory 'DeftHands.dll'
 if (Test-Path -LiteralPath $output) { Remove-Item -LiteralPath $output }
 $references = @($BepInExPath, $HarmonyPath)
-$references += @('Assembly-CSharp.dll', 'UnityEngine.dll', 'UnityEngine.CoreModule.dll', 'UnityEngine.InputLegacyModule.dll', 'netstandard.dll') | ForEach-Object { Join-Path $GameManagedPath $_ }
+$references += @('Assembly-CSharp.dll', 'UnityEngine.dll', 'UnityEngine.CoreModule.dll', 'UnityEngine.InputLegacyModule.dll', 'UnityEngine.PhysicsModule.dll', 'netstandard.dll') | ForEach-Object { Join-Path $GameManagedPath $_ }
 foreach ($path in @($CompilerPath) + $references) {
     if (!(Test-Path -LiteralPath $path -PathType Leaf)) { throw "Missing build input: $path" }
 }

@@ -14,7 +14,7 @@ Adds smooth 3-axis mouse rotation and scroll-wheel push/pull for held items.
 
 ## How it works
 
-While carrying an item, hold `Left Alt` and move the mouse to pitch and roll it around its center while camera look is paused. Hold `Right Mouse Button` together with `Left Alt` to swap horizontal movement between rolling and yawing without throwing the item.
+While carrying an item, hold `Left Alt` and move the mouse to pitch and roll it around its center while camera look is paused. Hold `Right Mouse Button` together with `Left Alt` to swap horizontal movement between rolling and yawing without throwing the item. Holding `Left Alt` also shows a translucent outline straight down where the held item will first contact a surface.
 
 Scroll the mouse wheel to smoothly move the held item closer or farther. Grid Mode, snapped car parts and bolts, equipped tools, and vehicle cameras are left untouched.
 
@@ -30,10 +30,14 @@ Settings are in `BepInEx/config/com.skeptic043.monbazou.defthands.cfg` after the
 | `Default Horizontal Axis` | `Roll` | `Roll` or `Yaw` when `Swap Axis Key` is not held. |
 | `Rotation Speed` | `2` | Mouse rotation speed multiplier (`0.5` to `10`). |
 | `Scroll Push/Pull` | `true` | Use the scroll wheel to move the held item closer or farther. |
+| `Scroll Step (Meters)` | `0.15` | Distance the held item moves per scroll-wheel notch (`0.02` to `0.35`). |
 | `Vanilla Scroll Rotation` | `true` | Keep Mon Bazou's default 15-degree scroll pitch when `Scroll Push/Pull` is off. |
 | `Invert Pitch` | `false` | Reverse vertical mouse movement. |
 | `Invert Roll` | `false` | Reverse horizontal roll. |
 | `Invert Yaw` | `false` | Reverse horizontal yaw. |
+| `Show Drop Preview` | `true` | Show a translucent outline straight down where the held item will first contact a surface while holding `Rotate Key`. |
+| `Preview Color` | `RGBA(0.15, 1, 0.3, 1)` | Color of the drop landing preview. |
+| `Preview Opacity` | `0.35` | Opacity of the drop landing preview (`0.05` to `1`). |
 
 ## Compatibility
 

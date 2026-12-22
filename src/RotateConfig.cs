@@ -13,6 +13,7 @@ namespace DeftHands
     {
         private const string ControlsSection = "Controls";
         private const string InversionSection = "Inversion";
+        private const string DropPreviewSection = "Drop Preview";
 
         public static ConfigEntry<bool> EnableMouseRotation { get; private set; }
         public static ConfigEntry<KeyboardShortcut> RotateKey { get; private set; }
@@ -20,11 +21,16 @@ namespace DeftHands
         public static ConfigEntry<HorizontalAxis> DefaultHorizontalAxis { get; private set; }
         public static ConfigEntry<float> RotationSpeed { get; private set; }
         public static ConfigEntry<bool> ScrollPushPull { get; private set; }
+        public static ConfigEntry<float> ScrollStepMeters { get; private set; }
         public static ConfigEntry<bool> VanillaScrollRotation { get; private set; }
 
         public static ConfigEntry<bool> InvertPitch { get; private set; }
         public static ConfigEntry<bool> InvertRoll { get; private set; }
         public static ConfigEntry<bool> InvertYaw { get; private set; }
+
+        public static ConfigEntry<bool> DropPreviewEnabled { get; private set; }
+        public static ConfigEntry<Color> DropPreviewColor { get; private set; }
+        public static ConfigEntry<float> DropPreviewOpacity { get; private set; }
 
         public static void Bind(ConfigFile config)
         {
@@ -66,6 +72,14 @@ namespace DeftHands
                 true,
                 new ConfigDescription("Use the scroll wheel to move the held item closer or farther."));
 
+            ScrollStepMeters = config.Bind(
+                ControlsSection,
+                "Scroll Step (Meters)",
+                0.15f,
+                new ConfigDescription(
+                    "Distance the held item moves per scroll-wheel notch.",
+                    new AcceptableValueRange<float>(0.02f, 0.35f)));
+
             VanillaScrollRotation = config.Bind(
                 ControlsSection,
                 "Vanilla Scroll Rotation",
@@ -89,6 +103,26 @@ namespace DeftHands
                 "Invert Yaw",
                 false,
                 new ConfigDescription("Reverse horizontal yaw."));
+
+            DropPreviewEnabled = config.Bind(
+                DropPreviewSection,
+                "Show Drop Preview",
+                true,
+                new ConfigDescription("Show a translucent outline straight down where the held item will first contact a surface while holding Rotate Key."));
+
+            DropPreviewColor = config.Bind(
+                DropPreviewSection,
+                "Preview Color",
+                new Color(0.15f, 1f, 0.3f, 1f),
+                new ConfigDescription("Color of the drop landing preview."));
+
+            DropPreviewOpacity = config.Bind(
+                DropPreviewSection,
+                "Preview Opacity",
+                0.35f,
+                new ConfigDescription(
+                    "Opacity of the drop landing preview.",
+                    new AcceptableValueRange<float>(0.05f, 1f)));
         }
 
         public static bool IsHeld(KeyboardShortcut shortcut)

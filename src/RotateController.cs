@@ -1,3 +1,4 @@
+using BepInEx.Logging;
 using HarmonyLib;
 using System.Reflection;
 using UnityEngine;
@@ -7,7 +8,6 @@ namespace DeftHands
     internal sealed class RotateController
     {
         private const float InputDeadzone = 0.001f;
-        private const float DepthStepMeters = 0.15f;
         private const float DepthEaseRate = 18f;
         private const float DepthSnapEpsilon = 0.001f;
         private const float MinHoldDepth = 0.5f;
@@ -17,13 +17,20 @@ namespace DeftHands
         private static readonly FieldInfo InitialLocalPositionField = AccessTools.Field(typeof(PlayerInteractable), "InitialLocalPosition");
 
         private PlayerInteractable player;
+        private ManualLogSource log;
         private InteractableItems activeItem;
         private bool hasTargetDepth;
         private float targetDepthZ;
         private bool suppressNextRightClickUp;
 
+        public void SetLogger(ManualLogSource logger)
+        {
+            log = logger;
+        }
+
         public void BindPlayer(PlayerInteractable instance)
         {
+            DropPreview.Clear();
             player = instance;
             activeItem = null;
             hasTargetDepth = false;
@@ -97,7 +104,7 @@ namespace DeftHands
             float baseZ = hasTargetDepth ? targetDepthZ : currentZ;
             targetDepthZ = RotateMath.ClampDepthTarget(
                 currentZ,
-                baseZ + scrollDirection * DepthStepMeters,
+                baseZ + scrollDirection * RotateConfig.ScrollStepMeters.Value,
                 MinHoldDepth,
                 MaxHoldDepth);
             hasTargetDepth = true;
@@ -107,6 +114,7 @@ namespace DeftHands
         {
             if (player == null)
             {
+                DropPreview.Clear();
                 activeItem = null;
                 hasTargetDepth = false;
                 suppressNextRightClickUp = false;
@@ -116,20 +124,32 @@ namespace DeftHands
             InteractableItems item = player.Get_HoldingItem;
             SyncActiveItem(item);
 
-            if (!CanControlHeldItem(player))
+            bool canPreview = RotateConfig.DropPreviewEnabled.Value
+                && player.isActiveAndEnabled
+                && item != null
+                && !IsInGridMode(player)
+                && item.transform.parent == player.transform
+                && Cursor.lockState == CursorLockMode.Locked
+                && RotateConfig.IsHeld(RotateConfig.RotateKey.Value);
+
+            if (CanControlHeldItem(player))
+            {
+                StepHoldDepth(item);
+                StepMouseRotation(item);
+            }
+            else
             {
                 hasTargetDepth = false;
-                return;
             }
 
-            StepHoldDepth(item);
-            StepMouseRotation(item);
+            DropPreview.Update(item, player, canPreview, log);
         }
 
         private void SyncActiveItem(InteractableItems item)
         {
             if (activeItem != item)
             {
+                DropPreview.Clear();
                 activeItem = item;
                 hasTargetDepth = false;
             }
